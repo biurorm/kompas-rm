@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Blokada: strona nie może niczego wysłać poza własny adres, nie ładuje obcych skryptów -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#094d47">
@@ -15,28 +15,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="rm.css?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="app">
 
   <header>
-    <div class="header-left">
       <img src="logo.png" alt="RM Nieruchomości" class="header-logo">
       <div class="subtitle">Kompas</div>
-    </div>
-    <div class="header-right">
       <span class="wersja" data-wersja=""></span>
       <button class="icon-btn" id="ustawienia-btn" aria-label="Ustawienia">⚙️</button>
-    </div>
   </header>
 
   <main class="screen">
+    <div class="panel-z">
     <div class="aktualizacja" id="aktualizacja" hidden>
       <span>Jest nowa wersja kompasu.</span>
       <button class="btn-primary" id="aktualizacja-btn">Odśwież</button>
     </div>
-
     <!-- START: włączenie czujnika -->
     <div class="karta start" id="start">
       <p><b>Stań przy oknie twarzą do szyby.</b> Telefon trzymaj płasko, górną krawędzią w stronę okna.</p>
@@ -79,7 +76,8 @@
       <input type="range" min="0" max="359" step="1" value="180" id="suwak" aria-label="Kierunek w stopniach">
       <p class="hint">Przydaje się przy rzucie mieszkania albo na komputerze, który nie ma kompasu.</p>
     </div>
-
+    </div>
+    <div class="tresc">
     <!-- SŁOŃCE -->
     <section class="karta">
       <h2>☀️ Słońce w tym oknie</h2>
@@ -134,8 +132,10 @@
         <span class="hint">stopni. Kompas w telefonie wskazuje biegun magnetyczny. W Polsce różnica to kilka stopni na wschód, domyślnie 6.</span>
       </div>
     </section>
+    </div>
   </main>
 </div>
-<script src="app.js?v=1"></script>
+<script src="ikony.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

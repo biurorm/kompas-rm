@@ -1,147 +1,79 @@
-/* RM NIERUCHOMOŚCI, Kompas, style */
-
-:root {
-  --brand: #094d47;
-  --brand-light: #0f6a62;
-  --brand-soft: #eef2f1;
-  --bg: #f5f5f4;
-  --card: #ffffff;
-  --text: #1c1917;
-  --muted: #78716c;
-  --border: #e7e5e4;
-  --danger: #dc2626;
-  --sun: #f59e0b;
-  --sun-soft: #fef3c7;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-[hidden] { display: none !important; }
-
-html, body {
-  margin: 0; padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.5;
-  min-height: 100vh; overscroll-behavior: contain;
-}
-
-.app { max-width: 640px; margin: 0 auto; padding-bottom: 40px; }
-
-header {
-  background: var(--brand); color: #fff;
-  padding-top: max(14px, env(safe-area-inset-top, 14px)); padding-bottom: 14px;
-  padding-left: max(16px, env(safe-area-inset-left, 16px)); padding-right: max(16px, env(safe-area-inset-right, 16px));
-  position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.header-left, .header-right { display: flex; align-items: center; gap: 10px; }
-.header-logo { height: 30px; width: auto; }
-.subtitle { font-size: 13px; opacity: .85; }
-.wersja { font-size: 11px; background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 10px; }
-.icon-btn { background: rgba(255,255,255,.15); color: #fff; border: 0; padding: 6px 12px; border-radius: 8px; font-size: 18px; }
-
-.screen { padding: 16px; }
-
-.aktualizacja {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: var(--sun-soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px;
-}
-
-.karta {
-  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-  box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 14px;
-}
-.karta h2 { font-size: 17px; margin: 0 0 8px; }
-.start p { margin: 0 0 6px; }
-
-.etykieta { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin: 4px 0 6px; }
-.hint { font-size: 13px; color: var(--muted); }
+/* Tylko to, co ma ta aplikacja. Wspólny wygląd: rm.css (źródło projekty/wyglad-rm). */
+:root { --sun: #f0a62b; --sun-soft: #fcefdf; }
+.aktualizacja { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--mieta); color: var(--ciemna); border-radius: 18px; padding: 8px 8px 8px 16px; font-weight: 500; margin-bottom: 14px; }
+.aktualizacja .btn-primary { background: var(--ciemna); color: #fff; }
+.karta { border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+.karta h2 { font: 600 20px/1.25 var(--tyt); margin: 0 0 12px; }
+.panel-z .karta { border: 0; background: var(--card); }
+.etykieta { font-size: 15px; font-weight: 500; margin: 4px 0 8px; }
+.hint { font-size: 14px; color: var(--muted); }
 .centr { text-align: center; }
 
-/* TARCZA */
-.tarcza-box { display: flex; justify-content: center; margin: 4px 0 0; }
-#tarcza { width: min(78vw, 300px); height: auto; }
+/* tarcza na zielonym panelu */
+.tarcza-box { display: flex; justify-content: center; margin: 6px 0; }
+#tarcza { width: min(74vw, 310px); height: auto; }
 #obrot { transition: transform .12s linear; }
-.t-kolo { fill: #fff; stroke: var(--brand); stroke-width: 4; }
-.t-kolo-w { fill: var(--brand-soft); stroke: none; }
-.t-kreska { stroke: #a8a29e; stroke-width: 1.5; }
-.t-kreska.duza { stroke: var(--brand); stroke-width: 3; }
-.t-napis { font-size: 22px; font-weight: 800; fill: var(--brand); text-anchor: middle; dominant-baseline: central; }
-.t-napis.pn { fill: var(--danger); }
-.t-napis.maly { font-size: 13px; font-weight: 700; fill: var(--muted); }
-.t-wskaznik { fill: var(--danger); }
-.t-linia { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 4 4; }
-.t-srodek { fill: var(--brand); }
+.t-kolo { fill: #ffffff12; stroke: #ffffff40; stroke-width: 2; }
+.t-kolo-w { fill: #ffffff12; }
+.t-kreska { stroke: #ffffff66; stroke-width: 1.5; }
+.t-kreska.duza { stroke: var(--mieta); stroke-width: 3; }
+.t-napis { font: 600 23px var(--tyt); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.t-napis.pn { fill: var(--mieta); }
+.t-napis.maly { font: 500 13px InterRM, sans-serif; fill: #c5ded9; }
+.t-wskaznik { fill: #fff; }
+.t-linia { stroke: #fff; stroke-width: 2; stroke-dasharray: 3 6; }
+.t-srodek { fill: #fff; }
 .t-slonce { fill: var(--sun); stroke: #fff; stroke-width: 2; }
+.odczyt { text-align: center; margin: 10px 0 18px; }
+.odczyt .etykieta { color: var(--muted); margin: 0; }
+.kierunek { font: 600 clamp(28px, 8.4vw, 40px)/1.12 var(--tyt); color: var(--mieta); overflow-wrap: anywhere; }
+.kierunek::first-letter { text-transform: uppercase; }
+.stopnie { color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.ostrzezenie { display: inline-block; margin-top: 10px; background: #fff; color: var(--text); border-radius: 14px; padding: 8px 14px; font-size: 15px; }
+.sterowanie { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel-z #recznie { margin-top: 12px; }
 
-.odczyt { text-align: center; margin: 6px 0 10px; }
-.kierunek { font-size: 30px; font-weight: 800; color: var(--brand); line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; }
-.stopnie { font-size: 15px; color: var(--muted); margin-top: 2px; }
-.ostrzezenie { display: inline-block; margin-top: 6px; background: #fff7ed; color: #7c2d12; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
-
-.sterowanie { display: flex; gap: 8px; margin-bottom: 14px; }
-.sterowanie .btn { flex: 1; }
-.btn.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-
-/* PRZYCISKI */
-.btn, .btn-primary {
-  border: 1px solid var(--border); background: #fff; color: var(--text);
-  padding: 11px 14px; border-radius: 10px; font-size: 15px; font-weight: 600;
-}
-.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-.btn.danger { color: var(--danger); border-color: #fecaca; }
-.wide { width: 100%; margin-top: 8px; }
-
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.chip { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 12px; border-radius: 20px; font-size: 14px; }
-.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
-
-input[type=range] { width: 100%; accent-color: var(--brand); }
-input[type=text], input[type=number] {
-  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 16px; min-width: 0;
-}
-input[type=text] { flex: 1; }
-input[type=number] { width: 80px; }
-.wiersz { display: flex; gap: 8px; align-items: center; margin: 6px 0 10px; }
+.btn-primary { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 8px 22px; border: 0; border-radius: 99px; font-weight: 600; background: var(--brand); color: var(--na-brand); }
+.btn { background: var(--brand-soft); color: var(--text); font-weight: 500; width: auto; font-size: 15px; padding: 8px 14px; }
+.btn.on { background: var(--mieta); color: var(--ciemna); font-weight: 600; }
+.btn.danger { color: var(--late); }
+.btn.wide, .btn-primary.wide { width: 100%; margin-top: 10px; }
+body .btn + .btn { margin-top: 0; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--brand); }
+.wiersz { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
 .wiersz .btn { flex: 1; }
+.wiersz input { margin: 0; flex: 1; }
+.wiersz input[type=number] { flex: 0 0 96px; }
 
-/* SŁOŃCE */
-.podsumowanie { font-size: 16px; margin: 0 0 8px; }
-.pory { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.pora { padding: 4px 10px; border-radius: 16px; font-size: 13px; font-weight: 600; background: #f5f5f4; color: #a8a29e; }
-.pora.tak { background: var(--sun-soft); color: #92400e; }
-.sezon { margin-bottom: 8px; }
-.sezon-gora { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
-.sezon-gora b { font-weight: 700; }
+.podsumowanie { font-size: 17px; }
+.pory { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.pora { display: inline-flex; align-items: center; gap: 5px; padding: 5px 13px; border-radius: 99px; font-size: 14px; font-weight: 500; background: var(--brand-soft); color: var(--muted); }
+.pora.tak { background: var(--sun-soft); color: #8a4b00; font-weight: 600; }
+.sezon { margin-bottom: 12px; }
+.sezon-gora { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
 .sezon-godz { color: var(--muted); text-align: right; }
-.pasek { position: relative; height: 12px; background: #e7e5e4; border-radius: 6px; overflow: hidden; margin-top: 3px; }
-.pasek .dzien { position: absolute; top: 0; bottom: 0; background: #d6e4e2; }
+.pasek { position: relative; height: 14px; background: var(--brand-soft); border-radius: 7px; overflow: hidden; margin-top: 5px; }
+.pasek .dzien { position: absolute; top: 0; bottom: 0; background: #d3e4df; }
 .pasek .sl { position: absolute; top: 0; bottom: 0; background: var(--sun); }
-.os { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin: 2px 0 10px; }
-.wt { font-size: 13px; border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
-.wt.ok { background: var(--brand-soft); color: var(--brand); }
-.wt.nie { background: #fff7ed; color: #7c2d12; }
+.os { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
+.wt { font-size: 15px; border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
+.wt.ok { background: var(--ok-soft); color: #075a43; }
+.wt.nie { background: var(--out-soft); color: var(--out); }
 
-/* POMIESZCZENIA */
-.grupa { margin-bottom: 10px; }
-.grupa-tytul { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-.grupa.tak .grupa-tytul { color: #15803d; }
-.grupa.moze .grupa-tytul { color: #a16207; }
-.grupa.nie .grupa-tytul { color: var(--danger); }
-.pokoj { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.grupa { margin-bottom: 16px; }
+.grupa-tytul { font-weight: 600; margin-bottom: 4px; }
+.grupa.tak .grupa-tytul { color: var(--ok); }
+.grupa.moze .grupa-tytul { color: var(--out); }
+.grupa.nie .grupa-tytul { color: var(--late); }
+.pokoj { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
 .pokoj:last-child { border-bottom: 0; }
-.pokoj b { font-size: 15px; }
+.pokoj b { font-weight: 600; }
 .pokoj span { color: var(--muted); }
-
-.zdanie { background: var(--brand-soft); border-radius: 10px; padding: 10px 12px; margin: 0; font-size: 15px; }
-
-/* LISTA POMIARÓW */
+.zdanie { background: var(--brand-soft); border-radius: 16px; padding: 14px 16px; margin: 0; }
 .lista { list-style: none; margin: 0; padding: 0; }
-.lista li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-.lista li b { font-size: 15px; }
-.lista li .usun { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 4px 8px; }
-
-.toast {
-  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-  background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 50;
-}
+.lista li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.lista li b { font-size: 16px; font-weight: 600; }
+.lista li .usun { background: none; border: 0; color: var(--muted); width: 44px; height: 44px; }
+.toast { bottom: 24px; }
+@media (max-width: 999px) { .screen { padding-bottom: 40px; } .panel-z .chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
+@media (min-width: 1000px) { .panel-z { min-width: 400px; } #tarcza { width: min(100%, 330px); } .kierunek { font-size: 34px; } .tresc { columns: 2 380px; column-gap: 16px; } .tresc > .karta { break-inside: avoid; } }

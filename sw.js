@@ -1,7 +1,7 @@
 // Service Worker, działanie offline
 // Strategia: najpierw sieć (nowa wersja wchodzi od razu), bez zasięgu z pamięci.
-const CACHE = 'kompas-rm-v1';
-const FILES = ['./', './index.html', './style.css', './app.js', './manifest.json', './logo.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'kompas-rm-v2';
+const FILES = ['./', './index.html', './style.css', './rm.css', './ikony.js', './font/clash600.woff2', './font/inter.woff2', './font/inter-ext.woff2', './app.js', './manifest.json', './logo.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' }))).catch(() => {})));

@@ -2,7 +2,7 @@
 // Kierunek okna po polsku, godziny słońca w oknie i podpowiedź, jakie pomieszczenie tu pasuje.
 // Wszystko liczone w telefonie, nic nie jest wysyłane.
 
-const WERSJA = 1;
+const WERSJA = 2;
 
 const $ = (s) => document.querySelector(s);
 document.querySelectorAll('[data-wersja]').forEach((el) => { el.textContent = 'v' + WERSJA; });
@@ -259,7 +259,7 @@ function grupa(klasa, tytul, lista) {
 
 function opiszPokoje(i) {
   const d = POKOJE[i], box = $('#pokoje'); box.textContent = '';
-  [grupa('tak', '✅ Najlepiej', d.tak), grupa('moze', '🟡 Może być', d.moze), grupa('nie', '⛔ Lepiej nie', d.nie)].forEach((g) => g && box.appendChild(g));
+  [grupa('tak', '✅ Najlepiej', d.tak), grupa('moze', 'Może być', d.moze), grupa('nie', '⛔ Lepiej nie', d.nie)].forEach((g) => g && box.appendChild(g));
   $('#zdanie').textContent = d.zdanie;
 }
 
